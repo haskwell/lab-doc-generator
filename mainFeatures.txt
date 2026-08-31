@@ -1,0 +1,13 @@
+main features
+
+- split screen view, add task button
+- task has 3 parts, screenshot, code, text, theyre optional not every task has all 3
+- u can add a task and then shows u options add screenshot etc, there can be multiple as well
+- u can add more tasks too, add task button is a strip that goes on the left side of the screen, new task is added it makes another THICC strip with 3 buttons add ss add code add text
+- for code and text on adding it opens up a modal where u can paste the stuff u want, coding stuff makes it also color coded
+- for screenshots u can just do ctrl+v and if there is an image its gonna paste it
+- right side shows a live preview
+- there is also an option to put name, roll number and class
+- it also has an option to add subtasks, like task 1, a task 1, b etc
+- export options are docx and pdf
+- u can also name the document
