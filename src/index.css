@@ -1,1 +1,25 @@
 @import "tailwindcss";
+@import "./styles/theme.css";
+
+@theme {
+  --color-background: var(--theme-bg-base);
+  --color-surface: var(--theme-bg-surface);
+  --color-elevated: var(--theme-bg-elevated);
+  --color-border: var(--theme-border);
+
+  --color-primary: var(--theme-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-danger: var(--theme-danger);
+  --color-danger-hover: var(--theme-danger-hover);
+
+  --color-text-primary: var(--theme-text-primary);
+  --color-text-secondary: var(--theme-text-secondary);
+  --color-text-muted: var(--theme-text-muted);
+
+  --color-accent-screenshot: var(--theme-accent-screenshot);
+  --color-accent-text: var(--theme-accent-text);
+  --color-accent-code: var(--theme-accent-code);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
