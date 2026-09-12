@@ -1,13 +1,29 @@
 import { create } from "zustand";
 import { loadDocument, saveDocument } from "../storage/documentDb";
-import type { ContentBlock, DocumentData, Task } from "../types";
+import type { ContentBlock, DocumentData, StudentInfo, Task } from "../types";
 import { createId } from "../utils/idGenerator";
 
-const emptyDocument: DocumentData = { taskIds: [], tasks: {}, blocks: {} };
+const emptyStudent: StudentInfo = {
+  name: "",
+  batch: "",
+  roll: "",
+  course: "",
+};
+
+const emptyDocument: DocumentData = {
+  documentName: "Untitled Document",
+  student: emptyStudent,
+  taskIds: [],
+  tasks: {},
+  blocks: {},
+};
+
 let saveQueue = Promise.resolve();
 
 type DocumentStore = DocumentData & {
   hydrated: boolean;
+  updateDocumentName: (name: string) => void;
+  updateStudentField: (field: keyof StudentInfo, value: string) => void;
   createTask: (parentId?: string) => void;
   addTextBlock: (taskId: string, content: string) => void;
   addCodeBlock: (taskId: string, content: string) => void;
@@ -21,7 +37,13 @@ type DocumentStore = DocumentData & {
 };
 
 function snapshot(state: DocumentStore): DocumentData {
-  return { taskIds: state.taskIds, tasks: state.tasks, blocks: state.blocks };
+  return {
+    documentName: state.documentName,
+    student: state.student,
+    taskIds: state.taskIds,
+    tasks: state.tasks,
+    blocks: state.blocks,
+  };
 }
 
 function queueSave(state: DocumentStore) {
@@ -41,6 +63,16 @@ function appendBlock(state: DocumentStore, taskId: string, block: ContentBlock) 
 export const useDocumentStore = create<DocumentStore>((set, get) => ({
   ...emptyDocument,
   hydrated: false,
+  updateDocumentName: (name) => {
+    set({ documentName: name || "Untitled Document" });
+    queueSave(get());
+  },
+  updateStudentField: (field, value) => {
+    set((state) => ({
+      student: { ...state.student, [field]: value },
+    }));
+    queueSave(get());
+  },
   createTask: (parentId) => {
     const state = get();
     const parent = parentId ? state.tasks[parentId] : undefined;
