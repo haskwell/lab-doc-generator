@@ -22,6 +22,9 @@ let saveQueue = Promise.resolve();
 
 type DocumentStore = DocumentData & {
   hydrated: boolean;
+  /** True while the live preview is regenerating the .docx from the current document data. Not persisted. */
+  isDocGenerating: boolean;
+  setDocGenerating: (value: boolean) => void;
   updateDocumentName: (name: string) => void;
   updateStudentField: (field: keyof StudentInfo, value: string) => void;
   createTask: (parentId?: string) => void;
@@ -48,21 +51,32 @@ function snapshot(state: DocumentStore): DocumentData {
 
 function queueSave(state: DocumentStore) {
   const document = snapshot(state);
-  saveQueue = saveQueue.then(() => saveDocument(document)).catch((error: unknown) => console.error("Could not save document", error));
+  saveQueue = saveQueue
+    .then(() => saveDocument(document))
+    .catch((error: unknown) => console.error("Could not save document", error));
 }
 
-function appendBlock(state: DocumentStore, taskId: string, block: ContentBlock) {
+function appendBlock(
+  state: DocumentStore,
+  taskId: string,
+  block: ContentBlock,
+) {
   const task = state.tasks[taskId];
   if (!task) return { tasks: state.tasks, blocks: state.blocks };
   return {
     blocks: { ...state.blocks, [block.id]: block },
-    tasks: { ...state.tasks, [taskId]: { ...task, blockIds: [...task.blockIds, block.id] } },
+    tasks: {
+      ...state.tasks,
+      [taskId]: { ...task, blockIds: [...task.blockIds, block.id] },
+    },
   };
 }
 
 export const useDocumentStore = create<DocumentStore>((set, get) => ({
   ...emptyDocument,
   hydrated: false,
+  isDocGenerating: false,
+  setDocGenerating: (value) => set({ isDocGenerating: value }),
   updateDocumentName: (name) => {
     set({ documentName: name || "Untitled Document" });
     queueSave(get());
@@ -80,28 +94,59 @@ export const useDocumentStore = create<DocumentStore>((set, get) => ({
     const id = createId("task");
     const task: Task = {
       id,
-      title: parent ? `${parent.title}.${parent.childTaskIds.length + 1}` : `Task ${state.taskIds.length + 1}`,
+      title: parent
+        ? `${parent.title}.${parent.childTaskIds.length + 1}`
+        : `Task ${state.taskIds.length + 1}`,
       parentId: parentId ?? null,
       childTaskIds: [],
       blockIds: [],
     };
     set((current) => {
       const tasks = { ...current.tasks, [id]: task };
-      if (parentId) tasks[parentId] = { ...tasks[parentId], childTaskIds: [...tasks[parentId].childTaskIds, id] };
-      return { tasks, taskIds: parentId ? current.taskIds : [...current.taskIds, id] };
+      if (parentId)
+        tasks[parentId] = {
+          ...tasks[parentId],
+          childTaskIds: [...tasks[parentId].childTaskIds, id],
+        };
+      return {
+        tasks,
+        taskIds: parentId ? current.taskIds : [...current.taskIds, id],
+      };
     });
     queueSave(get());
   },
   addTextBlock: (taskId, content) => {
-    set((state) => appendBlock(state, taskId, { id: createId("block"), type: "text", content, createdAt: Date.now() }));
+    set((state) =>
+      appendBlock(state, taskId, {
+        id: createId("block"),
+        type: "text",
+        content,
+        createdAt: Date.now(),
+      }),
+    );
     queueSave(get());
   },
   addCodeBlock: (taskId, content) => {
-    set((state) => appendBlock(state, taskId, { id: createId("block"), type: "code", content, createdAt: Date.now() }));
+    set((state) =>
+      appendBlock(state, taskId, {
+        id: createId("block"),
+        type: "code",
+        content,
+        createdAt: Date.now(),
+      }),
+    );
     queueSave(get());
   },
   addScreenshotBlock: (taskId, image, fileName) => {
-    set((state) => appendBlock(state, taskId, { id: createId("block"), type: "screenshot", image, fileName, createdAt: Date.now() }));
+    set((state) =>
+      appendBlock(state, taskId, {
+        id: createId("block"),
+        type: "screenshot",
+        image,
+        fileName,
+        createdAt: Date.now(),
+      }),
+    );
     queueSave(get());
   },
   moveBlock: (taskId, blockId, targetIndex) => {
@@ -111,7 +156,11 @@ export const useDocumentStore = create<DocumentStore>((set, get) => ({
       if (!task || oldIndex < 0) return state;
       const blockIds = [...task.blockIds];
       blockIds.splice(oldIndex, 1);
-      blockIds.splice(Math.max(0, Math.min(targetIndex, blockIds.length)), 0, blockId);
+      blockIds.splice(
+        Math.max(0, Math.min(targetIndex, blockIds.length)),
+        0,
+        blockId,
+      );
       return { tasks: { ...state.tasks, [taskId]: { ...task, blockIds } } };
     });
     queueSave(get());
@@ -122,7 +171,16 @@ export const useDocumentStore = create<DocumentStore>((set, get) => ({
       if (!task || !state.blocks[blockId]) return state;
       const blocks = { ...state.blocks };
       delete blocks[blockId];
-      return { blocks, tasks: { ...state.tasks, [taskId]: { ...task, blockIds: task.blockIds.filter((id) => id !== blockId) } } };
+      return {
+        blocks,
+        tasks: {
+          ...state.tasks,
+          [taskId]: {
+            ...task,
+            blockIds: task.blockIds.filter((id) => id !== blockId),
+          },
+        },
+      };
     });
     queueSave(get());
   },
@@ -130,8 +188,16 @@ export const useDocumentStore = create<DocumentStore>((set, get) => ({
     set((state) => {
       const task = state.tasks[taskId];
       const target = state.tasks[targetTaskId];
-      if (!task || !target || taskId === targetTaskId || task.parentId !== target.parentId) return state;
-      const siblings = task.parentId ? state.tasks[task.parentId].childTaskIds : state.taskIds;
+      if (
+        !task ||
+        !target ||
+        taskId === targetTaskId ||
+        task.parentId !== target.parentId
+      )
+        return state;
+      const siblings = task.parentId
+        ? state.tasks[task.parentId].childTaskIds
+        : state.taskIds;
       const fromIndex = siblings.indexOf(taskId);
       const targetIndex = siblings.indexOf(targetTaskId);
       if (fromIndex < 0 || targetIndex < 0) return state;
@@ -139,7 +205,15 @@ export const useDocumentStore = create<DocumentStore>((set, get) => ({
       reordered.splice(fromIndex, 1);
       reordered.splice(targetIndex, 0, taskId);
       if (!task.parentId) return { taskIds: reordered };
-      return { tasks: { ...state.tasks, [task.parentId]: { ...state.tasks[task.parentId], childTaskIds: reordered } } };
+      return {
+        tasks: {
+          ...state.tasks,
+          [task.parentId]: {
+            ...state.tasks[task.parentId],
+            childTaskIds: reordered,
+          },
+        },
+      };
     });
     queueSave(get());
   },
@@ -148,7 +222,10 @@ export const useDocumentStore = create<DocumentStore>((set, get) => ({
       const task = state.tasks[taskId];
       if (!task) return state;
       const idsToDelete = new Set<string>();
-      const collect = (id: string) => { idsToDelete.add(id); state.tasks[id]?.childTaskIds.forEach(collect); };
+      const collect = (id: string) => {
+        idsToDelete.add(id);
+        state.tasks[id]?.childTaskIds.forEach(collect);
+      };
       collect(taskId);
       const tasks = { ...state.tasks };
       const blocks = { ...state.blocks };
@@ -156,8 +233,20 @@ export const useDocumentStore = create<DocumentStore>((set, get) => ({
         tasks[id]?.blockIds.forEach((blockId) => delete blocks[blockId]);
         delete tasks[id];
       });
-      if (task.parentId && tasks[task.parentId]) tasks[task.parentId] = { ...tasks[task.parentId], childTaskIds: tasks[task.parentId].childTaskIds.filter((id) => id !== taskId) };
-      return { tasks, blocks, taskIds: task.parentId ? state.taskIds : state.taskIds.filter((id) => id !== taskId) };
+      if (task.parentId && tasks[task.parentId])
+        tasks[task.parentId] = {
+          ...tasks[task.parentId],
+          childTaskIds: tasks[task.parentId].childTaskIds.filter(
+            (id) => id !== taskId,
+          ),
+        };
+      return {
+        tasks,
+        blocks,
+        taskIds: task.parentId
+          ? state.taskIds
+          : state.taskIds.filter((id) => id !== taskId),
+      };
     });
     queueSave(get());
   },
