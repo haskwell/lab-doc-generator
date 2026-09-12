@@ -31,6 +31,9 @@ type DocumentStore = DocumentData & {
   addTextBlock: (taskId: string, content: string) => void;
   addCodeBlock: (taskId: string, content: string) => void;
   addScreenshotBlock: (taskId: string, image: Blob, fileName: string) => void;
+  updateTextBlock: (blockId: string, content: string) => void;
+  updateCodeBlock: (blockId: string, content: string) => void;
+  updateScreenshotBlock: (blockId: string, image: Blob, fileName: string) => void;
   moveBlock: (taskId: string, blockId: string, targetIndex: number) => void;
   deleteBlock: (taskId: string, blockId: string) => void;
   moveTask: (taskId: string, targetTaskId: string) => void;
@@ -147,6 +150,30 @@ export const useDocumentStore = create<DocumentStore>((set, get) => ({
         createdAt: Date.now(),
       }),
     );
+    queueSave(get());
+  },
+  updateTextBlock: (blockId, content) => {
+    set((state) => {
+      const block = state.blocks[blockId];
+      if (!block || block.type !== "text") return state;
+      return { blocks: { ...state.blocks, [blockId]: { ...block, content } } };
+    });
+    queueSave(get());
+  },
+  updateCodeBlock: (blockId, content) => {
+    set((state) => {
+      const block = state.blocks[blockId];
+      if (!block || block.type !== "code") return state;
+      return { blocks: { ...state.blocks, [blockId]: { ...block, content } } };
+    });
+    queueSave(get());
+  },
+  updateScreenshotBlock: (blockId, image, fileName) => {
+    set((state) => {
+      const block = state.blocks[blockId];
+      if (!block || block.type !== "screenshot") return state;
+      return { blocks: { ...state.blocks, [blockId]: { ...block, image, fileName } } };
+    });
     queueSave(get());
   },
   moveBlock: (taskId, blockId, targetIndex) => {

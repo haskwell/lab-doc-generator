@@ -37,6 +37,7 @@ export default function TaskCard({ taskId, depth = 0, dragHandleProps, isDraggin
   const [isExpanded, setIsExpanded] = useState(true);
   const [activeForm, setActiveForm] = useState<BlockType | null>(null);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [editingBlockId, setEditingBlockId] = useState<string | null>(null);
 
   const blockIds = task?.blockIds ?? [];
   const childTaskIds = task?.childTaskIds ?? [];
@@ -83,6 +84,18 @@ export default function TaskCard({ taskId, depth = 0, dragHandleProps, isDraggin
             const block = blocks[blockId];
             if (!block) return null;
             const blockDragging = blockSortable.draggingId === blockId;
+            if (editingBlockId === blockId) {
+              return (
+                <div key={blockId} {...blockSortable.getItemProps(blockId)}>
+                  <AddContentForm
+                    taskId={task.id}
+                    type={block.type}
+                    editingBlock={block}
+                    onClose={() => setEditingBlockId(null)}
+                  />
+                </div>
+              );
+            }
             return (
               <div key={blockId} {...blockSortable.getItemProps(blockId)} className={`rounded-lg ${blockDragging ? "ring-2 ring-primary/50" : ""}`}>
                 <div className="flex items-start gap-2">
@@ -91,7 +104,11 @@ export default function TaskCard({ taskId, depth = 0, dragHandleProps, isDraggin
                     isDragging={blockDragging}
                     size="sm"
                   />
-                  <div className="min-w-0 flex-1">
+                  <div
+                    className="min-w-0 flex-1 cursor-pointer"
+                    onDoubleClick={() => setEditingBlockId(blockId)}
+                    title="Double-click to edit"
+                  >
                     <BlockView block={block} />
                   </div>
                 </div>
