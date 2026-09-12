@@ -22,9 +22,6 @@ let saveQueue = Promise.resolve();
 
 type DocumentStore = DocumentData & {
   hydrated: boolean;
-  /** True while the live preview is regenerating the .docx from the current document data. Not persisted. */
-  isDocGenerating: boolean;
-  setDocGenerating: (value: boolean) => void;
   updateDocumentName: (name: string) => void;
   updateStudentField: (field: keyof StudentInfo, value: string) => void;
   createTask: (parentId?: string) => void;
@@ -78,8 +75,6 @@ function appendBlock(
 export const useDocumentStore = create<DocumentStore>((set, get) => ({
   ...emptyDocument,
   hydrated: false,
-  isDocGenerating: false,
-  setDocGenerating: (value) => set({ isDocGenerating: value }),
   updateDocumentName: (name) => {
     set({ documentName: name || "Untitled Document" });
     queueSave(get());

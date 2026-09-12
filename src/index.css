@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @import "./styles/theme.css";
 
+@layer base {
+  /* Browsers don't give <button> a pointer cursor by default (unlike <a>),
+     so every clickable button in the app needs it applied explicitly. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 @theme {
   --color-background: var(--theme-bg-base);
   --color-surface: var(--theme-bg-surface);

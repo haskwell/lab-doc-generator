@@ -29,7 +29,7 @@ export default function Sidebar() {
   };
 
   return (
-    <section className="w-full border-b border-border bg-surface md:w-1/2 md:border-r md:border-b-0">
+    <section className="w-full border-b border-border bg-surface md:h-full md:w-1/2 md:overflow-y-auto md:border-r md:border-b-0">
       <div className="mx-auto w-full max-w-2xl p-4 sm:p-6">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>

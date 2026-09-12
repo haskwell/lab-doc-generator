@@ -11,3 +11,20 @@ main features
 - it also has an option to add subtasks, like task 1, a task 1, b etc
 - export options are docx and pdf
 - u can also name the document
+
+Additional implemented features found in the app:
+
+- The app is built around a left-side task builder and a right-side live preview, so the document structure and final exported result stay in sync while editing.
+- Each task can contain multiple content blocks of three types: text explanations, code snippets, and screenshots. A task does not need all three, and the blocks can be added repeatedly.
+- Users can create top-level tasks and nested subtasks. Each subtask is visually indented under its parent and can be reordered within its level, which makes lab reports easier to organize by section and step.
+- Text and code entries are created through an add/edit form with textarea input. Code blocks are styled as monospace content and are exported into a Word table with a code-like formatting approach.
+- Screenshot blocks support drag-and-drop, file upload, and clipboard paste using Ctrl + V. Images are accepted only when they are valid image files and are later converted for the DOCX export pipeline.
+- The live preview uses the same document-generation logic as the exported Word file, so what is displayed in preview matches the final output.
+- Document metadata includes a document title plus student information fields such as name, batch, roll number, and course.
+- Exporting creates a .docx document using the docx library and downloads it with the chosen document name, making the app suitable for academic lab records and assignment submissions.
+- The editor autosaves the document state in IndexedDB, so the current work persists across refreshes and browser sessions.
+- There is a clear-all document action with confirmation, as well as per-task deletion with warnings when the task tree is large, helping prevent accidental data loss.
+- The interface includes a light/dark mode toggle and a palette switcher, which lets users adjust the document editor theme without affecting the exported content.
+- Drag handles support reordering both tasks and content blocks, allowing users to reorganize sections quickly without deleting and recreating them.
+- The app is designed as a structured lab report builder rather than a freeform editor: tasks become heading sections, nested subtasks become deeper headings, and screenshots/text/code are inserted under each heading in the generated document.
+- This makes the tool especially useful for lab reports where students need to document steps, screenshots, code output, and explanations in a clean, exportable format.

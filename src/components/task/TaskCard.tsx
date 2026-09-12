@@ -1,11 +1,11 @@
 import { useState } from "react";
+import { Trash2 } from "lucide-react";
 import { useDocumentStore } from "../../store/useDocumentStore";
 import type { BlockType } from "../../types";
 import AddContentForm from "../forms/AddContentForm";
 import BlockView from "../blocks/BlockView";
 import { contentOptions } from "./contentOptions";
 import ConfirmDialog from "../modals/ConfirmDialog";
-import deleteTaskIcon from "./deleteTaskIcon";
 import DragHandle from "../dnd/DragHandle";
 import { useSortableList } from "../../hooks/useSortableList";
 import type { SortableHandleProps } from "../../hooks/useSortableList";
@@ -32,6 +32,7 @@ export default function TaskCard({ taskId, depth = 0, dragHandleProps, isDraggin
   const tasks = useDocumentStore((state) => state.tasks);
   const createTask = useDocumentStore((state) => state.createTask);
   const deleteTask = useDocumentStore((state) => state.deleteTask);
+  const deleteBlock = useDocumentStore((state) => state.deleteBlock);
   const moveTask = useDocumentStore((state) => state.moveTask);
   const moveBlock = useDocumentStore((state) => state.moveBlock);
   const [isExpanded, setIsExpanded] = useState(true);
@@ -74,8 +75,8 @@ export default function TaskCard({ taskId, depth = 0, dragHandleProps, isDraggin
           </span>
           </button>
           <span className="text-sm text-text-muted">{isExpanded ? "^" : "v"}</span>
-          <button type="button" onClick={(event) => { event.stopPropagation(); removeTask(); }} className="shrink-0 rounded-md p-1 transition hover:bg-danger/10" title="Delete task" aria-label={`Delete ${task.title}`}>
-            <img src={deleteTaskIcon} alt="" className="size-6" />
+          <button type="button" onClick={(event) => { event.stopPropagation(); removeTask(); }} className="group flex size-7 shrink-0 items-center justify-center rounded-md transition hover:bg-danger/10" title="Delete task" aria-label={`Delete ${task.title}`}>
+            <Trash2 className="size-4 text-text-muted transition-colors group-hover:text-danger" aria-hidden="true" />
           </button>
         </div>
 
@@ -111,6 +112,15 @@ export default function TaskCard({ taskId, depth = 0, dragHandleProps, isDraggin
                   >
                     <BlockView block={block} />
                   </div>
+                  <button
+                    type="button"
+                    onClick={(event) => { event.stopPropagation(); deleteBlock(taskId, blockId); }}
+                    className="group flex size-7 shrink-0 items-center justify-center self-start rounded-md transition hover:bg-danger/10"
+                    title="Delete this item"
+                    aria-label="Delete this item"
+                  >
+                    <Trash2 className="size-4 text-text-muted transition-colors group-hover:text-danger" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             );

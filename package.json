@@ -20,6 +20,7 @@
     "html2canvas": "^1.4.1",
     "immer": "^11.1.18",
     "jspdf": "^4.2.1",
+    "lucide-react": "^1.45.0",
     "nanoid": "^6.0.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
