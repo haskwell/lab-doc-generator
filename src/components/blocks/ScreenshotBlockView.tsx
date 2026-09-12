@@ -15,5 +15,5 @@ export default function ScreenshotBlockView({ image, fileName }: ScreenshotBlock
     return () => reader.abort();
   }, [image]);
 
-  return <img src={source} alt={fileName} className="size-14 rounded object-cover ring-1 ring-emerald-200" />;
+  return <img src={source} alt={fileName} className="size-14 rounded object-cover ring-1 ring-accent-screenshot/30" />;
 }

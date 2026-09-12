@@ -34,18 +34,18 @@ export default function TaskCard({ taskId, depth = 0 }: { taskId: string; depth?
   };
 
   return (
-    <article className={depth ? "mt-3 border-l-2 border-indigo-100 pl-3" : ""}>
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex w-full items-center gap-3 bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100">
+    <article className={depth ? "mt-3 border-l-2 border-primary/20 pl-3" : ""}>
+      <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+        <div className="flex w-full items-center gap-3 bg-elevated px-4 py-3 text-left transition hover:bg-background">
           <button type="button" onClick={() => setIsExpanded((value) => !value)} className="flex min-w-0 flex-1 items-center gap-3 text-left" aria-expanded={isExpanded}>
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-indigo-600 text-xs font-bold text-white">{task.title.replace("Task ", "")}</span>
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-xs font-bold text-surface">{task.title.replace("Task ", "")}</span>
           <span className="min-w-0 flex-1">
-            <span className="block text-sm font-semibold text-slate-800">{task.title}</span>
-            <span className="block text-xs text-slate-500">{task.blockIds.length ? `${task.blockIds.length} content item${task.blockIds.length === 1 ? "" : "s"}` : "Add content to this task"}</span>
+            <span className="block text-sm font-semibold text-text-primary">{task.title}</span>
+            <span className="block text-xs text-text-muted">{task.blockIds.length ? `${task.blockIds.length} content item${task.blockIds.length === 1 ? "" : "s"}` : "Add content to this task"}</span>
           </span>
           </button>
-          <span className="text-sm text-slate-400">{isExpanded ? "^" : "v"}</span>
-          <button type="button" onClick={(event) => { event.stopPropagation(); removeTask(); }} className="shrink-0 rounded-md p-1 transition hover:bg-red-100" title="Delete task" aria-label={`Delete ${task.title}`}>
+          <span className="text-sm text-text-muted">{isExpanded ? "^" : "v"}</span>
+          <button type="button" onClick={(event) => { event.stopPropagation(); removeTask(); }} className="shrink-0 rounded-md p-1 transition hover:bg-danger/10" title="Delete task" aria-label={`Delete ${task.title}`}>
             <img src={deleteTaskIcon} alt="" className="size-6" />
           </button>
         </div>
@@ -54,7 +54,7 @@ export default function TaskCard({ taskId, depth = 0 }: { taskId: string; depth?
           {task.blockIds.map((blockId) => blocks[blockId] && <BlockView key={blockId} block={blocks[blockId]} />)}
           {activeForm && <AddContentForm taskId={task.id} type={activeForm} onClose={() => setActiveForm(null)} />}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">{contentOptions.map((choice) => <button key={choice.type} type="button" onClick={() => setActiveForm(choice.type)} className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-semibold transition ${choice.color}`}><span>{choice.icon}</span>Add {choice.label}</button>)}</div>
-          <button type="button" onClick={() => createTask(task.id)} className="flex w-full items-center justify-center gap-2 rounded-lg border border-indigo-200 px-3 py-2.5 text-indigo-700 transition hover:bg-indigo-50"><span>+</span> Add subtask</button>
+          <button type="button" onClick={() => createTask(task.id)} className="flex w-full items-center justify-center gap-2 rounded-lg border border-primary/30 px-3 py-2.5 text-primary transition hover:bg-primary/10"><span>+</span> Add subtask</button>
         </div>}
       </div>
 
