@@ -1,5 +1,12 @@
 export type BlockType = "screenshot" | "text" | "code";
 
+export type StudentInfo = {
+  name: string;
+  batch: string;
+  roll: string;
+  course: string;
+};
+
 export type ScreenshotBlock = {
   id: string;
   type: "screenshot";
@@ -34,6 +41,8 @@ export type Task = {
 };
 
 export type DocumentData = {
+  documentName: string;
+  student: StudentInfo;
   taskIds: string[];
   tasks: Record<string, Task>;
   blocks: Record<string, ContentBlock>;

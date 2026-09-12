@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useDocumentStore } from "../../store/useDocumentStore";
 import ConfirmDialog from "../modals/ConfirmDialog";
 import ThemeSwitcher from "../theme/ThemeSwitcher";
+import DocNameInput from "../forms/DocNameInput";
+import StudentInfoForm from "../forms/StudentInfoForm";
 
 export default function Sidebar() {
   const [showClearDialog, setShowClearDialog] = useState(false);
@@ -19,9 +21,16 @@ export default function Sidebar() {
           </div>
           <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
             <ThemeSwitcher />
+            <button type="button" onClick={() => {}} className="rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-xs font-semibold text-primary transition hover:bg-primary/10" title="Export document">Export</button>
             <button type="button" onClick={() => setShowClearDialog(true)} className="rounded-md border border-danger/30 px-3 py-2 text-xs font-semibold text-danger transition hover:bg-danger/10" title="Clear all document content">Clear all</button>
           </div>
         </div>
+
+        <div className="mb-5 space-y-4 rounded-2xl border border-border bg-elevated p-4">
+          <DocNameInput />
+          <StudentInfoForm />
+        </div>
+
         <TaskStrip />
       </div>
       {showClearDialog && <ConfirmDialog title="Clear all content?" message="This will permanently remove every task and content item from this document." confirmLabel="Clear all" onCancel={() => setShowClearDialog(false)} onConfirm={() => { clearDocument(); setShowClearDialog(false); }} />}

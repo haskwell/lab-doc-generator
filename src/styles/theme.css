@@ -35,3 +35,79 @@
   --font-sans: "Inter", sans-serif;
   --font-display: "Inter", sans-serif;
 }
+
+[data-palette="vscode"][data-mode="light"] {
+  --theme-bg-base: #f3f3f3;
+  --theme-bg-surface: #ffffff;
+  --theme-bg-elevated: #f5f5f5;
+  --theme-border: #d4d4d4;
+  --theme-primary: #0f6cbd;
+  --theme-primary-hover: #005a9e;
+  --theme-danger: #d13438;
+  --theme-danger-hover: #b3261e;
+  --theme-text-primary: #1f1f1f;
+  --theme-text-secondary: #3b3b3b;
+  --theme-text-muted: #8a8a8a;
+  --theme-accent-screenshot: #2ea043;
+  --theme-accent-text: #0078d4;
+  --theme-accent-code: #7c3aed;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Inter", sans-serif;
+}
+
+[data-palette="vscode"][data-mode="dark"] {
+  --theme-bg-base: #1e1e1e;
+  --theme-bg-surface: #252526;
+  --theme-bg-elevated: #2d2d30;
+  --theme-border: #3c3c3c;
+  --theme-primary: #569cd6;
+  --theme-primary-hover: #9cdcfe;
+  --theme-danger: #f85149;
+  --theme-danger-hover: #ff7b72;
+  --theme-text-primary: #d4d4d4;
+  --theme-text-secondary: #c8c8c8;
+  --theme-text-muted: #8d8d8d;
+  --theme-accent-screenshot: #4ec9b0;
+  --theme-accent-text: #9cdcfe;
+  --theme-accent-code: #c586c0;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Inter", sans-serif;
+}
+
+[data-palette="orchid"][data-mode="light"] {
+  --theme-bg-base: #e8e2da;
+  --theme-bg-surface: #f5f0ec;
+  --theme-bg-elevated: #f0e8e2;
+  --theme-border: #cbbeb7;
+  --theme-primary: #4c406d;
+  --theme-primary-hover: #3b2d57;
+  --theme-danger: #d45d6a;
+  --theme-danger-hover: #b64552;
+  --theme-text-primary: #2d2441;
+  --theme-text-secondary: #5f5472;
+  --theme-text-muted: #867c8f;
+  --theme-accent-screenshot: #3b7f61;
+  --theme-accent-text: #236d9d;
+  --theme-accent-code: #6d46b2;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Inter", sans-serif;
+}
+
+[data-palette="orchid"][data-mode="dark"] {
+  --theme-bg-base: #1f1d2e;
+  --theme-bg-surface: #2b2740;
+  --theme-bg-elevated: #3b3553;
+  --theme-border: #5b5272;
+  --theme-primary: #8f7bc9;
+  --theme-primary-hover: #b3a0ed;
+  --theme-danger: #ff7f7f;
+  --theme-danger-hover: #ff99a4;
+  --theme-text-primary: #f0eafc;
+  --theme-text-secondary: #d8d0ef;
+  --theme-text-muted: #a99ec5;
+  --theme-accent-screenshot: #a9d4c4;
+  --theme-accent-text: #f9d7a1;
+  --theme-accent-code: #c9a7ff;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Inter", sans-serif;
+}
